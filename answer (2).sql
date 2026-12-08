@@ -1,0 +1,37 @@
+-- ============================================================================
+-- Week 8 Assignment: MySQL Database Backup and Restore
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- Question 1: Creating a Complete Database Backup
+-- Command to run in system terminal:
+--   mysqldump -u root -p sales > sales_backup.sql
+--
+-- Explanation:
+--   - mysqldump exports the schema and data of a MySQL database as SQL.
+--   - -u root specifies the MySQL root user.
+--   - -p prompts interactively for the password instead of hardcoding it.
+--   - sales targets the single 'sales' database.
+--   - > sales_backup.sql writes the output to sales_backup.sql.
+--
+-- Importance of regular backups:
+--   Regular backups safeguard against accidental data loss, failed updates or
+--   migrations, hardware failures, and corruption, enabling reliable recovery
+--   before and after major database changes.
+-- ----------------------------------------------------------------------------
+
+-- ----------------------------------------------------------------------------
+-- Question 2: Backing Up All Databases
+-- Command to run in system terminal:
+--   mysqldump -u root -p --all-databases > all_databases_backup.sql
+--
+-- Explanation:
+--   - --all-databases exports every database present on the MySQL server.
+--   - -u root -p connects as root and prompts for the password.
+--   - > all_databases_backup.sql saves the complete dump to a single file.
+--
+-- Importance before server migration:
+--   Backing up all databases ensures no companion schemas or server data are
+--   left behind, provides a full fallback point if migration issues arise, and
+--   simplifies restoring the environment onto the target server.
+-- ----------------------------------------------------------------------------
